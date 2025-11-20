@@ -3,23 +3,26 @@ import java.util.*;
 public class Main {
     public static void main(String[] args) {
         Table table = new Table();
-        table.addColumn("Name");
-        table.addColumn("Age");
-        table.addColumn("City");
+        table.addColumn("Имя");
+        table.addColumn("Возраст");
+        table.addColumn("Город");
 
-        table.addRow("Alice", 30, "Moscow");
-        table.addRow("Bob", 25, "Saint Petersburg");
-        table.addRow("Charlie", 30, "Moscow");
+        table.addRow("Mike", 30, "Moscow");
+        table.addRow("Akes", 25, "Saint Petersburg");
+        table.addRow("Egor", 30, "Moscow");
 
-        System.out.println("--- Full Table ---");
+        System.out.println("--- Полный стол ---");
+        //Полный стол -> Full Table
         table.print();
 
-        System.out.println("\n --- Filter Age = 30 ---");
-        List<List<Object>> filtered = table.filterByColumn("Age", val -> ((int) val) == 30);
+        //Filter Age -> Возраст фильтра
+        System.out.println("\n --- Возраст фильтра = 30 ---");
+        List<List<Object>> filtered = table.filterByColumn("Возраст", val -> ((int) val) == 30);
         filtered.forEach(System.out::println);
 
-        System.out.println("\n --- Group by City ---");
-        Map<Object, List<List<Object>>> grouped = table.groupByColumn("City");
+        //Group by City -> Группировать по городу
+        System.out.println("\n --- Группировать по городу ---");
+        Map<Object, List<List<Object>>> grouped = table.groupByColumn("Город");
         grouped.forEach((key, value) -> {
             System.out.println(key + ": " + value);
         });
